@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F9F6EE" />
+    <title>AVNI ORGANICS — Drop 01: Pure Organic A2 Ghee</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23193F2C'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23C99D3E' stroke-width='2.5'/%3E%3Cpath d='M66 25 C43 26 30 43 34 65 C55 66 70 50 66 25 Z' fill='%23F9F6EE'/%3E%3Cpath d='M36 62 L58 36' stroke='%23193F2C' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M27 56 C27 56 18 68 18 74 A9 9 0 0 0 36 74 C36 68 27 56 27 56 Z' fill='%23C99D3E'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Subtle analog grain overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Top Live Ticker with Pause/Play control -->
+    <div class="ticker-bar" aria-label="Store announcements">
+      <div class="ticker-track" id="ticker-track">
+        <div class="ticker-group">
+          <span>DROP 01 LIVE</span>
+          <span class="dot" aria-hidden="true">✦</span>
+          <span>PURE A2 BILONA GHEE</span>
+          <span class="dot" aria-hidden="true">✦</span>
+          <span class="ticker-left">1,580 JARS TO UNLOCK HONEY</span>
+          <span class="dot" aria-hidden="true">✦</span>
+          <span>ZERO SHORTCUTS · GLASS JARS ONLY</span>
+          <span class="dot" aria-hidden="true">✦</span>
+          <span>HONEY → UNLOCKS DESI GUR</span>
+          <span class="dot" aria-hidden="true">✦</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span>DROP 01 LIVE</span>
+          <span class="dot">✦</span>
+          <span>PURE A2 BILONA GHEE</span>
+          <span class="dot">✦</span>
+          <span class="ticker-left">1,580 JARS TO UNLOCK HONEY</span>
+          <span class="dot">✦</span>
+          <span>ZERO SHORTCUTS · GLASS JARS ONLY</span>
+          <span class="dot">✦</span>
+          <span>HONEY → UNLOCKS DESI GUR</span>
+          <span class="dot">✦</span>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="ticker-toggle"
+        id="ticker-toggle"
+        aria-label="Pause ticker"
+      >
+        Pause
+      </button>
+    </div>
+
+    <!-- Sticky Minimal Nav -->
+    <header class="site-header">
+      <nav class="nav-pill" aria-label="Main navigation">
+        <a href="#top" class="brand-mark" aria-label="Avni Organics Home">
+          <svg viewBox="0 0 100 100" class="brand-seal-svg" aria-hidden="true">
+            <circle cx="50" cy="50" r="48" fill="#193F2C" />
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#C99D3E" stroke-width="2" />
+            <!-- Botanical leaf -->
+            <path
+              d="M66 25 C43 26 30 43 34 65 C55 66 70 50 66 25 Z"
+              fill="#F9F6EE"
+            />
+            <path
+              d="M36 62 L58 36"
+              stroke="#193F2C"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <!-- Golden ghee drop -->
+            <path
+              d="M27 56 C27 56 18 68 18 74 A9 9 0 0 0 36 74 C36 68 27 56 27 56 Z"
+              fill="#C99D3E"
+            />
+          </svg>
+          <span class="brand-wordmark">
+            <span class="wm-top">AVNI</span>
+            <span class="wm-rule" aria-hidden="true"></span>
+            <span class="wm-sub">ORGANICS</span>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="#drop-01">Ghee</a>
+          <a href="#unlock-chain">Unlocks</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#vibe">Why Us</a>
+        </div>
+        <button
+          type="button"
+          class="bag-btn"
+          id="open-cart-btn"
+          aria-label="Open shopping bag"
+        >
+          <span>Bag</span>
+          <span class="bag-count" id="nav-bag-count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO / DROP 01 -->
+      <section class="hero" id="drop-01" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <div class="sticker-row">
+            <span class="sticker sticker-green">● DROP 01 · LIVE</span>
+            <span class="sticker sticker-yellow">PURE NATURE</span>
+            <span class="sticker sticker-plain" id="hero-status-sticker">68.4% SOLD</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            Pure Organic Ghee.
+            <span class="title-accent">Zero Drama.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Small-batch A2 Bilona ghee in glass jars. Seedha baat:
+            <strong>5,000 jars sell out</strong> hote hi
+            <strong>Raw Forest Honey</strong> unlock ho jayega.
+          </p>
+
+          <!-- Live mini progress card right in the hero (super easy to understand on phone!) -->
+          <div class="mini-progress-card" aria-live="polite">
+            <div class="mini-progress-head">
+              <span class="mono-label">HONEY UNLOCK PROGRESS</span>
+              <span class="mono-pct" id="hero-pct">68.4%</span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-label="Ghee sales progress toward unlocking Honey"
+              aria-valuemin="0"
+              aria-valuemax="5000"
+              aria-valuenow="3420"
+              id="hero-progressbar"
+            >
+              <div class="progress-fill fill-ghee" id="hero-fill" style="width: 68.4%"></div>
+            </div>
+            <div class="mini-progress-foot">
+              <span id="hero-sold-text"><strong>3,420</strong> / 5,000 sold</span>
+              <span id="hero-left-text"><strong>1,580</strong> left to unlock 🍯</span>
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="size-block">
+            <span class="mono-label">PICK YOUR JAR SIZE</span>
+            <div class="size-pills" role="radiogroup" aria-label="Ghee jar size">
+              <button type="button" class="size-pill" data-size="250ml" data-price="499" role="radio" aria-checked="false">
+                <span class="size-name">250 ml</span>
+                <span class="size-price">₹499</span>
+              </button>
+              <button type="button" class="size-pill is-active" data-size="500ml" data-price="899" role="radio" aria-checked="true">
+                <span class="size-badge">MOST PICKED</span>
+                <span class="size-name">500 ml</span>
+                <span class="size-price">₹899</span>
+              </button>
+              <button type="button" class="size-pill" data-size="1L" data-price="1699" role="radio" aria-checked="false">
+                <span class="size-name">1 Litre</span>
+                <span class="size-price">₹1,699</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CTA Row -->
+          <div class="cta-row">
+            <button type="button" class="btn-primary" id="hero-add-btn">
+              <span>Add to Bag — ₹899</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a href="#unlock-chain" class="btn-secondary">See Unlock Chain ↓</a>
+          </div>
+          <p class="tiny-note">
+            ✦ Free delivery over ₹999 · 100% grass-fed A2 · Glass jar packaging
+          </p>
+        </div>
+
+        <!-- Hero Visual Frame -->
+        <div class="hero-visual">
+          <div class="product-frame frame-ghee">
+            <div class="frame-sticker-top">A2 BILONA · 2026</div>
+            <!-- Bespoke Editorial Vector Art (fallback if photo is unavailable) -->
+            <div class="product-art" id="ghee-art-wrap">
+              <img
+                src="assets/ghee-hero.jpg"
+                alt="Glass jar of pure golden organic A2 bilona ghee with brass spoon"
+                class="editorial-photo"
+              />
+            </div>
+            <div class="frame-sticker-bottom">
+              <span class="mono-label">DANEDAR TEXTURE</span>
+              <span class="badge-live">NO PRESERVATIVES</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UNLOCK CHAIN ROADMAP -->
+      <section class="unlock-section" id="unlock-chain" aria-labelledby="unlock-heading">
+        <div class="section-head">
+          <span class="sticker sticker-orange">THE UNLOCK CHAIN</span>
+          <h2 id="unlock-heading" class="section-title">
+            Sell out one drop.
+            <br />Unlock the next.
+          </h2>
+          <p class="section-sub">
+            Ek saath 50 products nahi banate. Pehle <strong>Ghee</strong> hit hoga (5,000 jars), phir
+            <strong>Honey</strong> unlock hoga, aur 3,000 Honey sell hone pe <strong>Desi Gur</strong> drop karega.
+          </p>
+        </div>
+
+        <!-- Visual chain indicator -->
+        <div class="chain-ribbon" aria-label="Product unlock order">
+          <span class="chain-chip is-live">01. Ghee (Live)</span>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <span class="chain-chip" id="chain-chip-honey">02. Honey (Locked)</span>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <span class="chain-chip" id="chain-chip-gur">03. Gur (Locked)</span>
+        </div>
+
+        <!-- Cards Grid (vertical on phone, 3-col on desktop) -->
+        <div class="drops-grid">
+          <!-- CARD 1: GHEE (ALWAYS LIVE) -->
+          <article class="drop-card card-ghee is-unlocked">
+            <div class="drop-card-top">
+              <span class="drop-num">DROP 01</span>
+              <span class="status-pill pill-live" id="ghee-status-pill">● LIVE NOW</span>
+            </div>
+
+            <div class="drop-card-media media-ghee">
+              <img
+                src="assets/ghee-hero.jpg"
+                alt="Pure Organic A2 Ghee"
+                class="card-photo"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="drop-card-body">
+              <h3 class="drop-title">Pure Organic Ghee</h3>
+              <p class="drop-desc">
+                Goal: <strong>5,000 jars sell out</strong> to unlock Drop 02 (Raw Forest Honey).
+              </p>
+
+              <div class="card-meter">
+                <div class="meter-top">
+                  <span class="mono-label">SOLD PROGRESS</span>
+                  <span class="mono-pct-lg" id="ghee-pct">68.4%</span>
+                </div>
+                <div
+                  class="progress-track"
+                  role="progressbar"
+                  aria-label="Ghee drop progress"
+                  aria-valuemin="0"
+                  aria-valuemax="5000"
+                  aria-valuenow="3420"
+                  id="ghee-progressbar"
+                >
+                  <div class="progress-fill fill-ghee" id="ghee-fill" style="width: 68.4%"></div>
+                </div>
+                <div class="meter-stats">
+                  <span id="ghee-sold-label"><strong>3,420</strong> / 5,000 sold</span>
+                  <span id="ghee-left-label">1,580 baki hai</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn-card btn-card-primary" id="card-add-ghee">
+                Grab Ghee · ₹899
+              </button>
+            </div>
+          </article>
+
+          <!-- CARD 2: HONEY (UNLOCKS AT 5,000 GHEE) -->
+          <article class="drop-card card-honey" id="card-honey">
+            <div class="drop-card-top">
+              <span class="drop-num">DROP 02</span>
+              <span class="status-pill pill-locked" id="honey-status-pill">🔒 LOCKED</span>
+            </div>
+
+            <div class="drop-card-media media-honey">
+              <div class="lock-overlay" id="honey-lock-overlay">
+                <span class="lock-badge">Unlocks at 5,000 Ghee</span>
+              </div>
+              <img
+                src="assets/honey-teaser.jpg"
+                alt="Raw Forest Honey"
+                class="card-photo"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="drop-card-body">
+              <h3 class="drop-title">Raw Forest Honey</h3>
+              <p class="drop-desc" id="honey-desc">
+                Unlocks jab Ghee <strong>5,000</strong> hit kare. Phir
+                <strong>3,000 Honey jars</strong> sell hote hi Gur unlock hoga.
+              </p>
+
+              <div class="card-meter">
+                <div class="meter-top">
+                  <span class="mono-label" id="honey-meter-label">UNLOCK READINESS</span>
+                  <span class="mono-pct-lg" id="honey-pct">68.4%</span>
+                </div>
+                <div
+                  class="progress-track"
+                  role="progressbar"
+                  aria-label="Honey unlock or sales progress"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="68.4"
+                  id="honey-progressbar"
+                >
+                  <div class="progress-fill fill-honey" id="honey-fill" style="width: 68.4%"></div>
+                </div>
+                <div class="meter-stats">
+                  <span id="honey-sold-label"><strong>1,580</strong> ghee jars away</span>
+                  <span id="honey-left-label">Next: 3,000 → Gur</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn-card btn-card-ghost" id="honey-action-btn" data-drop="Raw Forest Honey">
+                Notify Me on Unlock
+              </button>
+            </div>
+          </article>
+
+          <!-- CARD 3: GUR (UNLOCKS AT 3,000 HONEY) -->
+          <article class="drop-card card-gur" id="card-gur">
+            <div class="drop-card-top">
+              <span class="drop-num">DROP 03</span>
+              <span class="status-pill pill-locked" id="gur-status-pill">🔒 LOCKED</span>
+            </div>
+
+            <div class="drop-card-media media-gur">
+              <div class="lock-overlay" id="gur-lock-overlay">
+                <span class="lock-badge">Unlocks at 3,000 Honey</span>
+              </div>
+              <img
+                src="assets/gur-teaser.jpg"
+                alt="Organic Desi Gur"
+                class="card-photo"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="drop-card-body">
+              <h3 class="drop-title">Organic Desi Gur</h3>
+              <p class="drop-desc" id="gur-desc">
+                Chemical-free golden jaggery blocks. Unlocks automatically once
+                <strong>3,000 Honey jars</strong> sell out.
+              </p>
+
+              <div class="card-meter">
+                <div class="meter-top">
+                  <span class="mono-label" id="gur-meter-label">HONEY → GUR METER</span>
+                  <span class="mono-pct-lg" id="gur-pct">0.0%</span>
+                </div>
+                <div
+                  class="progress-track"
+                  role="progressbar"
+                  aria-label="Gur unlock progress based on Honey sales"
+                  aria-valuemin="0"
+                  aria-valuemax="3000"
+                  aria-valuenow="0"
+                  id="gur-progressbar"
+                >
+                  <div class="progress-fill fill-gur" id="gur-fill" style="width: 0%"></div>
+                </div>
+                <div class="meter-stats">
+                  <span id="gur-sold-label"><strong>0</strong> / 3,000 honey sold</span>
+                  <span id="gur-left-label">3,000 baki hai</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn-card btn-card-ghost" id="gur-action-btn" data-drop="Organic Desi Gur">
+                Notify Me on Unlock
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SWIPEABLE VIBE / WHY US STRIP -->
+      <section class="vibe-section" id="vibe" aria-labelledby="vibe-heading">
+        <div class="section-head head-row">
+          <div>
+            <span class="sticker sticker-green">WHY IT HITS DIFFERENT</span>
+            <h2 id="vibe-heading" class="section-title">No factory fluff.</h2>
+          </div>
+          <span class="swipe-hint" aria-hidden="true">Swipe →</span>
+        </div>
+
+        <div class="swipe-row" tabindex="0" aria-label="Swipeable feature cards">
+          <article class="vibe-card bg-yellow">
+            <span class="vibe-num">01</span>
+            <h3>Hand-Churned Bilona</h3>
+            <p>Curd churned in wooden bilona, not rushed through steel cream separators. Proper danedar texture.</p>
+          </article>
+          <article class="vibe-card bg-cream">
+            <span class="vibe-num">02</span>
+            <h3>Only Glass Jars</h3>
+            <p>Zero plastic smell, zero microplastics. Looks actually cute sitting next to your espresso machine.</p>
+          </article>
+          <article class="vibe-card bg-green">
+            <span class="vibe-num">03</span>
+            <h3>One Drop at a Time</h3>
+            <p>We don't drop 40 random SKUs. One killer harvest sells out, then the community unlocks the next.</p>
+          </article>
+          <article class="vibe-card bg-orange">
+            <span class="vibe-num">04</span>
+            <h3>Farm → Kitchen</h3>
+            <p>Small traceable batches straight from partner farms. Real golden aroma the second you crack the lid.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- QUICK USAGE / PAIRINGS -->
+      <section class="uses-section" aria-labelledby="uses-heading">
+        <h2 id="uses-heading" class="section-title">How we actually eat it</h2>
+        <div class="uses-grid">
+          <div class="use-pill"><span>🍚</span><span>Steaming dal tadka</span></div>
+          <div class="use-pill"><span>🍞</span><span>Sourdough + sea salt</span></div>
+          <div class="use-pill"><span>☕</span><span>Morning bulletproof brew</span></div>
+          <div class="use-pill"><span>🥞</span><span>Pancakes / hot rotis</span></div>
+          <div class="use-pill"><span>🍯</span><span>Soon: Honey drizzle</span></div>
+          <div class="use-pill"><span>🤎</span><span>Soon: Gur chai</span></div>
+        </div>
+      </section>
+
+      <!-- AMAZON-STYLE CUSTOMER REVIEWS WITH PHOTOS -->
+      <section class="reviews-section" id="reviews" aria-labelledby="reviews-heading">
+        <div class="section-head head-row">
+          <div>
+            <span class="sticker sticker-yellow">★ VERIFIED BUYER REVIEWS</span>
+            <h2 id="reviews-heading" class="section-title">Real kitchens. Real talk.</h2>
+          </div>
+          <div class="reviews-controls">
+            <button
+              type="button"
+              class="chip-btn chip-light"
+              id="reviews-pause-btn"
+              aria-label="Pause scrolling reviews"
+            >
+              Pause
+            </button>
+          </div>
+        </div>
+
+        <!-- Amazon-style Rating Summary + Histogram -->
+        <div class="rating-summary-card">
+          <div class="rating-big">
+            <span class="rating-score">4.8</span>
+            <div>
+              <div class="stars-row" aria-label="4.8 out of 5 stars">★★★★★</div>
+              <span class="rating-meta">1,284 verified reviews</span>
+            </div>
+          </div>
+          <div class="rating-bars" aria-label="Star rating breakdown">
+            <div class="rbar-row"><span>5★</span><div class="rbar-track"><div class="rbar-fill" style="width: 84%"></div></div><span>84%</span></div>
+            <div class="rbar-row"><span>4★</span><div class="rbar-track"><div class="rbar-fill" style="width: 12%"></div></div><span>12%</span></div>
+            <div class="rbar-row"><span>3★</span><div class="rbar-track"><div class="rbar-fill" style="width: 3%"></div></div><span>3%</span></div>
+            <div class="rbar-row"><span>2★</span><div class="rbar-track"><div class="rbar-fill" style="width: 1%"></div></div><span>1%</span></div>
+            <div class="rbar-row"><span>1★</span><div class="rbar-track"><div class="rbar-fill" style="width: 0%"></div></div><span>0%</span></div>
+          </div>
+        </div>
+
+        <!-- Compact "Reviews with Images" Strip (Tap to zoom) -->
+        <div class="ugc-strip-wrap">
+          <span class="mono-label">CUSTOMER PHOTOS (TAP TO ZOOM)</span>
+          <div class="ugc-strip">
+            <button type="button" class="ugc-thumb" data-photo="assets/rev-dal.jpg" data-caption="Riya S. (Pune) · 500ml — 'Hot dal tadka pe ek chammach dala aur pura kitchen mehek gaya.'" aria-label="View review photo from Riya S.">
+              <img src="assets/rev-dal.jpg" alt="Customer photo of ghee jar beside hot dal tadka" loading="lazy" />
+            </button>
+            <button type="button" class="ugc-thumb" data-photo="assets/rev-spoon.jpg" data-caption="Karan M. (Delhi) · 1 Litre — 'Proper danedar texture hai, bilkul dadi ke haath jaisa.'" aria-label="View review photo from Karan M.">
+              <img src="assets/rev-spoon.jpg" alt="Customer close-up photo of granular ghee on spoon" loading="lazy" />
+            </button>
+            <button type="button" class="ugc-thumb" data-photo="assets/rev-unbox.jpg" data-caption="Sneha K. (Bengaluru) · 500ml — 'Zero leakage! Honeycomb wrap mein safe glass jar aaya.'" aria-label="View review photo from Sneha K.">
+              <img src="assets/rev-unbox.jpg" alt="Customer unboxing photo of glass ghee jar in delivery box" loading="lazy" />
+            </button>
+            <button type="button" class="ugc-thumb" data-photo="assets/rev-roti.jpg" data-caption="Arjun V. (Jaipur) · 250ml — 'Morning paratha & ghee combo unbeatable hai. Waiting for Honey unlock!'" aria-label="View review photo from Arjun V.">
+              <img src="assets/rev-roti.jpg" alt="Customer breakfast photo of hot paratha glazed with ghee" loading="lazy" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Auto-Scrolling Realistic Review Cards Marquee -->
+        <div class="reviews-marquee" id="reviews-marquee" tabindex="0" aria-label="Scrolling customer reviews">
+          <div class="reviews-track" id="reviews-track">
+            <!-- Review Set 1 -->
+            <article class="review-card">
+              <div class="rev-head">
+                <div class="rev-avatar av-1" aria-hidden="true">RS</div>
+                <div class="rev-user">
+                  <strong>Riya Sharma</strong>
+                  <span>Pune · 2 days ago</span>
+                </div>
+                <span class="verified-chip">✓ Verified</span>
+              </div>
+              <div class="rev-rating-line">
+                <span class="rev-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="rev-size">Size: 500 ml</span>
+              </div>
+              <h3 class="rev-title">Smells unreal on hot dal!</h3>
+              <p class="rev-body">
+                Market wale ghee se bilkul alag aroma hai. Jar kholte hi proper ghar wala feel aaya. Definitely reordering before Drop 02 unlocks.
+              </p>
+              <button type="button" class="rev-photo-btn" data-photo="assets/rev-dal.jpg" data-caption="Riya S. (Pune) · 500ml — 'Hot dal tadka pe ek chammach dala aur pura kitchen mehek gaya.'">
+                <img src="assets/rev-dal.jpg" alt="Ghee next to steaming dal bowl" loading="lazy" />
+              </button>
+              <div class="rev-foot">
+                <button type="button" class="helpful-btn" data-count="41">👍 Helpful (41)</button>
+                <span class="rev-tag">Repeat buyer</span>
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="rev-head">
+                <div class="rev-avatar av-2" aria-hidden="true">KM</div>
+                <div class="rev-user">
+                  <strong>Karan Malhotra</strong>
+                  <span>New Delhi · 5 days ago</span>
+                </div>
+                <span class="verified-chip">✓ Verified</span>
+              </div>
+              <div class="rev-rating-line">
+                <span class="rev-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="rev-size">Size: 1 Litre</span>
+              </div>
+              <h3 class="rev-title">Actual danedar texture, no oiliness</h3>
+              <p class="rev-body">
+                Pehle 250ml try kiya tha, phir seedha 1L manga liya. Chammach lagao toh proper grainy texture milta hai. Paisa vasool batch.
+              </p>
+              <button type="button" class="rev-photo-btn" data-photo="assets/rev-spoon.jpg" data-caption="Karan M. (Delhi) · 1 Litre — 'Proper danedar texture hai, bilkul dadi ke haath jaisa.'">
+                <img src="assets/rev-spoon.jpg" alt="Close-up spoon of grainy golden ghee" loading="lazy" />
+              </button>
+              <div class="rev-foot">
+                <button type="button" class="helpful-btn" data-count="28">👍 Helpful (28)</button>
+                <span class="rev-tag">Batch #01</span>
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="rev-head">
+                <div class="rev-avatar av-3" aria-hidden="true">SK</div>
+                <div class="rev-user">
+                  <strong>Sneha Kulkarni</strong>
+                  <span>Bengaluru · 1 week ago</span>
+                </div>
+                <span class="verified-chip">✓ Verified</span>
+              </div>
+              <div class="rev-rating-line">
+                <span class="rev-stars" aria-label="4 out of 5 stars">★★★★☆</span>
+                <span class="rev-size">Size: 500 ml</span>
+              </div>
+              <h3 class="rev-title">Glass packaging is super clean</h3>
+              <p class="rev-body">
+                Honest review: delivery took 1 extra day in rains, par packaging mast thi. Honeycomb wrap mein zero leakage aur jar aesthetic AF hai.
+              </p>
+              <button type="button" class="rev-photo-btn" data-photo="assets/rev-unbox.jpg" data-caption="Sneha K. (Bengaluru) · 500ml — 'Zero leakage! Honeycomb wrap mein safe glass jar aaya.'">
+                <img src="assets/rev-unbox.jpg" alt="Glass ghee jar unboxed from cardboard box" loading="lazy" />
+              </button>
+              <div class="rev-foot">
+                <button type="button" class="helpful-btn" data-count="19">👍 Helpful (19)</button>
+                <span class="rev-tag">Verified unboxing</span>
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="rev-head">
+                <div class="rev-avatar av-4" aria-hidden="true">AV</div>
+                <div class="rev-user">
+                  <strong>Arjun Verma</strong>
+                  <span>Jaipur · 4 days ago</span>
+                </div>
+                <span class="verified-chip">✓ Verified</span>
+              </div>
+              <div class="rev-rating-line">
+                <span class="rev-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="rev-size">Size: 250 ml</span>
+              </div>
+              <h3 class="rev-title">Waiting for Honey to unlock now!</h3>
+              <p class="rev-body">
+                Morning paratha + this ghee hits different. Concept bhi kaafi cool hai — 5,000 hit hote hi Honey drop ka wait kar raha hoon.
+              </p>
+              <button type="button" class="rev-photo-btn" data-photo="assets/rev-roti.jpg" data-caption="Arjun V. (Jaipur) · 250ml — 'Morning paratha & ghee combo unbeatable hai. Waiting for Honey unlock!'">
+                <img src="assets/rev-roti.jpg" alt="Warm paratha glistening with melted ghee" loading="lazy" />
+              </button>
+              <div class="rev-foot">
+                <button type="button" class="helpful-btn" data-count="34">👍 Helpful (34)</button>
+                <span class="rev-tag">Early dropper</span>
+              </div>
+            </article>
+
+            <!-- Duplicated set for seamless infinite scroll -->
+            <article class="review-card" aria-hidden="true">
+              <div class="rev-head">
+                <div class="rev-avatar av-1">RS</div>
+                <div class="rev-user">
+                  <strong>Riya Sharma</strong>
+                  <span>Pune · 2 days ago</span>
+                </div>
+                <span class="verified-chip">✓ Verified</span>
+              </div>
+              <div class="rev-rating-line">
+                <span class="rev-stars">★★★★★</span>
+                <span class="rev-size">Size: 500 ml</span>
+              </div>
+              <h3 class="rev-title">Smells unreal on hot dal!</h3>
+              <p class="rev-body">
+                Market wale ghee se bilkul alag aroma hai. Jar kholte hi proper ghar wala feel aaya. Definitely reordering before Drop 02 unlocks.
+              </p>
+              <button type="button" class="rev-photo-btn" tabindex="-1" data-photo="assets/rev-dal.jpg" data-caption="Riya S. (Pune) · 500ml — 'Hot dal tadka pe ek chammach dala aur pura kitchen mehek gaya.'">
+                <img src="assets/rev-dal.jpg" alt="" loading="lazy" />
+              </button>
+              <div class="rev-foot">
+                <button type="button" class="helpful-btn" tabindex="-1" data-count="41">👍 Helpful (41)</button>
+                <span class="rev-tag">Repeat buyer</span>
+              </div>
+            </article>
+
+            <article class="review-card" aria-hidden="true">
+              <div class="rev-head">
+                <div class="rev-avatar av-2">KM</div>
+                <div class="rev-user">
+                  <strong>Karan Malhotra</strong>
+                  <span>New Delhi · 5 days ago</span>
+                </div>
+                <span class="verified-chip">✓ Verified</span>
+              </div>
+              <div class="rev-rating-line">
+                <span class="rev-stars">★★★★★</span>
+                <span class="rev-size">Size: 1 Litre</span>
+              </div>
+              <h3 class="rev-title">Actual danedar texture, no oiliness</h3>
+              <p class="rev-body">
+                Pehle 250ml try kiya tha, phir seedha 1L manga liya. Chammach lagao toh proper grainy texture milta hai. Paisa vasool batch.
+              </p>
+              <button type="button" class="rev-photo-btn" tabindex="-1" data-photo="assets/rev-spoon.jpg" data-caption="Karan M. (Delhi) · 1 Litre — 'Proper danedar texture hai, bilkul dadi ke haath jaisa.'">
+                <img src="assets/rev-spoon.jpg" alt="" loading="lazy" />
+              </button>
+              <div class="rev-foot">
+                <button type="button" class="helpful-btn" tabindex="-1" data-count="28">👍 Helpful (28)</button>
+                <span class="rev-tag">Batch #01</span>
+              </div>
+            </article>
+
+            <article class="review-card" aria-hidden="true">
+              <div class="rev-head">
+                <div class="rev-avatar av-3">SK</div>
+                <div class="rev-user">
+                  <strong>Sneha Kulkarni</strong>
+                  <span>Bengaluru · 1 week ago</span>
+                </div>
+                <span class="verified-chip">✓ Verified</span>
+              </div>
+              <div class="rev-rating-line">
+                <span class="rev-stars">★★★★☆</span>
+                <span class="rev-size">Size: 500 ml</span>
+              </div>
+              <h3 class="rev-title">Glass packaging is super clean</h3>
+              <p class="rev-body">
+                Honest review: delivery took 1 extra day in rains, par packaging mast thi. Honeycomb wrap mein zero leakage aur jar aesthetic AF hai.
+              </p>
+              <button type="button" class="rev-photo-btn" tabindex="-1" data-photo="assets/rev-unbox.jpg" data-caption="Sneha K. (Bengaluru) · 500ml — 'Zero leakage! Honeycomb wrap mein safe glass jar aaya.'">
+                <img src="assets/rev-unbox.jpg" alt="" loading="lazy" />
+              </button>
+              <div class="rev-foot">
+                <button type="button" class="helpful-btn" tabindex="-1" data-count="19">👍 Helpful (19)</button>
+                <span class="rev-tag">Verified unboxing</span>
+              </div>
+            </article>
+
+            <article class="review-card" aria-hidden="true">
+              <div class="rev-head">
+                <div class="rev-avatar av-4">AV</div>
+                <div class="rev-user">
+                  <strong>Arjun Verma</strong>
+                  <span>Jaipur · 4 days ago</span>
+                </div>
+                <span class="verified-chip">✓ Verified</span>
+              </div>
+              <div class="rev-rating-line">
+                <span class="rev-stars">★★★★★</span>
+                <span class="rev-size">Size: 250 ml</span>
+              </div>
+              <h3 class="rev-title">Waiting for Honey to unlock now!</h3>
+              <p class="rev-body">
+                Morning paratha + this ghee hits different. Concept bhi kaafi cool hai — 5,000 hit hote hi Honey drop ka wait kar raha hoon.
+              </p>
+              <button type="button" class="rev-photo-btn" tabindex="-1" data-photo="assets/rev-roti.jpg" data-caption="Arjun V. (Jaipur) · 250ml — 'Morning paratha & ghee combo unbeatable hai. Waiting for Honey unlock!'">
+                <img src="assets/rev-roti.jpg" alt="" loading="lazy" />
+              </button>
+              <div class="rev-foot">
+                <button type="button" class="helpful-btn" tabindex="-1" data-count="34">👍 Helpful (34)</button>
+                <span class="rev-tag">Early dropper</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WAITLIST CTA BANNER -->
+      <section class="waitlist-banner" aria-labelledby="waitlist-title">
+        <h2 id="waitlist-title">Want early ping for Honey &amp; Gur?</h2>
+        <p>No spam, sirf ek message jab unlock button green hoga.</p>
+        <button type="button" class="btn-primary btn-dark" id="banner-notify-btn">
+          Join the Unlock List →
+        </button>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <div class="footer-brand">
+              <svg viewBox="0 0 100 100" class="footer-seal-svg" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#193F2C" stroke="#C99D3E" stroke-width="2.5" />
+                <circle cx="50" cy="50" r="41" fill="none" stroke="#C99D3E" stroke-width="1.5" opacity="0.7" />
+                <path
+                  d="M66 25 C43 26 30 43 34 65 C55 66 70 50 66 25 Z"
+                  fill="#F9F6EE"
+                />
+                <path
+                  d="M36 62 L58 36"
+                  stroke="#193F2C"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M27 56 C27 56 18 68 18 74 A9 9 0 0 0 36 74 C36 68 27 56 27 56 Z"
+                  fill="#C99D3E"
+                />
+              </svg>
+              <div class="footer-wordmark">
+                <span class="fwm-top">AVNI</span>
+                <span class="fwm-rule" aria-hidden="true"></span>
+                <span class="fwm-sub">ORGANICS</span>
+                <span class="fwm-tag">PURE NATURE. HONEST NUTRITION.</span>
+              </div>
+            </div>
+            <p class="footer-blurb">
+              Small-batch Indian staples harvested honestly and packed only in glass jars. One drop sells out, the next unlocks.
+            </p>
+            <div class="footer-badges">
+              <span class="f-badge">Glass Jars Only</span>
+              <span class="f-badge">Zero Preservatives</span>
+              <span class="f-badge">Pan-India Shipping</span>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop Drops</h3>
+            <ul class="footer-list">
+              <li><a href="#drop-01">Pure A2 Bilona Ghee</a></li>
+              <li><a href="#unlock-chain">Raw Forest Honey <span class="f-tag">Soon</span></a></li>
+              <li><a href="#unlock-chain">Organic Desi Gur <span class="f-tag">Soon</span></a></li>
+              <li><a href="#drop-01">Family 1L Jar</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Explore</h3>
+            <ul class="footer-list">
+              <li><a href="#unlock-chain">The Unlock Chain</a></li>
+              <li><a href="#reviews">Verified Reviews</a></li>
+              <li><a href="#vibe">Why Avni</a></li>
+              <li><a href="#waitlist-title">Early Access List</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Care &amp; Contact</h3>
+            <ul class="footer-list">
+              <li><a href="mailto:hello@avniorganics.in">hello@avniorganics.in</a></li>
+              <li><span>Free shipping on orders ₹999+</span></li>
+              <li><span>Dispatched within 48 hours</span></li>
+              <li><span>Mon – Sat · 10 AM – 7 PM IST</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Avni Organics. All rights reserved.</span>
+          <div class="footer-legal">
+            <a href="#top">Back to top ↑</a>
+            <span>•</span>
+            <span>Batch #01 · Made in India</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- STICKY MOBILE BOTTOM BAR -->
+    <div class="mobile-sticky-bar" aria-label="Quick purchase bar">
+      <div class="sticky-info">
+        <span class="sticky-name" id="sticky-product-name">A2 Ghee · 500ml</span>
+        <span class="sticky-price" id="sticky-product-price">₹899</span>
+      </div>
+      <button type="button" class="sticky-cta" id="sticky-add-btn">Add to Bag +</button>
+    </div>
+
+    <!-- TOAST POPOVER -->
+    <div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+
+    <!-- NATIVE CART MODAL DIALOG (Bottom sheet on mobile) -->
+    <dialog id="cart-dialog" closedby="any" aria-labelledby="cart-title" class="sheet-dialog">
+      <div class="dialog-header">
+        <h2 id="cart-title" class="dialog-title">Your Bag</h2>
+        <form method="dialog">
+          <button type="submit" class="icon-close" aria-label="Close bag">✕</button>
+        </form>
+      </div>
+      <div class="cart-body" id="cart-items-container"></div>
+      <div class="cart-footer" id="cart-footer">
+        <div class="cart-total-row">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">₹0</strong>
+        </div>
+        <p class="cart-hint" id="cart-ship-hint">Add ₹999+ for free shipping.</p>
+        <button type="button" class="btn-primary full-w" id="checkout-btn">
+          Place Order →
+        </button>
+      </div>
+    </dialog>
+
+    <!-- NATIVE WAITLIST / NOTIFY MODAL DIALOG -->
+    <dialog id="notify-dialog" closedby="any" aria-labelledby="notify-title" class="sheet-dialog">
+      <div class="dialog-header">
+        <h2 id="notify-title" class="dialog-title">Get Pinged First</h2>
+        <form method="dialog">
+          <button type="submit" class="icon-close" aria-label="Close waitlist">✕</button>
+        </form>
+      </div>
+      <form id="notify-form" class="notify-form">
+        <p class="notify-sub" id="notify-sub">
+          Enter your WhatsApp or email. Jaise hi drop unlock hoga, seedha ping jayega.
+        </p>
+        <input type="hidden" id="notify-drop-name" value="Raw Forest Honey & Desi Gur" />
+        <label class="field-label" for="notify-contact">WhatsApp number or email</label>
+        <input
+          id="notify-contact"
+          type="text"
+          class="field-input"
+          placeholder="e.g. 9876543210 or you@mail.com"
+          required
+          autofocus
+        />
+        <button type="submit" class="btn-primary full-w">Lock My Spot →</button>
+      </form>
+    </dialog>
+
+    <!-- NATIVE PHOTO LIGHTBOX DIALOG -->
+    <dialog id="photo-dialog" closedby="any" aria-label="Customer review photo" class="photo-dialog">
+      <div class="dialog-header">
+        <span class="mono-label">CUSTOMER PHOTO</span>
+        <form method="dialog">
+          <button type="submit" class="icon-close" aria-label="Close photo">✕</button>
+        </form>
+      </div>
+      <img id="lightbox-img" src="" alt="Expanded customer review photo" class="lightbox-img" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </dialog>
+
+    <!-- Celebration canvas for unlock confetti -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
