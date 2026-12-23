@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AVNI ORGANICS — 360° 3D Packaging Viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <style>
+      :root {
+        --bg: #f4efe4;
+        --surface: #fffdf7;
+        --ink: #193f2c;
+        --gold: #c99d3e;
+        --muted: #4b5f52;
+        --border: 1.8px solid var(--ink);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: radial-gradient(circle at 50% 35%, #fffdf6 0%, var(--bg) 68%, #e4dac4 100%);
+        color: var(--ink);
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 1.25rem;
+        border-bottom: 1.5px solid rgba(25, 63, 44, 0.14);
+        background: rgba(244, 239, 228, 0.82);
+        backdrop-filter: blur(12px);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .brand svg { width: 32px; height: 32px; }
+      .brand b { font-family: 'Fraunces', serif; font-size: 1.08rem; letter-spacing: 0.08em; display: block; line-height: 1; }
+      .brand span { font-size: 0.48rem; letter-spacing: 0.26em; color: var(--gold); font-weight: 700; }
+      .back-link {
+        font-family: 'Space Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink);
+        text-decoration: none;
+        border: var(--border);
+        border-radius: 999px;
+        padding: 0.35rem 0.75rem;
+        background: var(--surface);
+      }
+      .stage {
+        position: relative;
+        flex: 1;
+        min-height: 420px;
+        display: flex;
+        flex-direction: column;
+      }
+      model-viewer {
+        width: 100%;
+        flex: 1;
+        min-height: 440px;
+        --poster-color: transparent;
+      }
+      .hint-pill {
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: none;
+        background: rgba(25, 63, 44, 0.9);
+        color: #f9f6ee;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 0.38rem 0.85rem;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .controls {
+        padding: 0.95rem 1.25rem calc(1.15rem + env(safe-area-inset-bottom, 0px));
+        background: rgba(255, 253, 247, 0.92);
+        border-top: var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+      .group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .lbl {
+        font-family: 'Space Mono', monospace;
+        font-size: 0.64rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-right: 0.15rem;
+      }
+      button {
+        padding: 0.48rem 0.88rem;
+        border: var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: 'Space Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      button.active {
+        background: var(--ink);
+        color: #ecd18a;
+      }
+      button:hover {
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="brand">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#193F2C" />
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#C99D3E" stroke-width="2" />
+          <path d="M66 25 C43 26 30 43 34 65 C55 66 70 50 66 25 Z" fill="#F9F6EE" />
+          <path d="M36 62 L58 36" stroke="#193F2C" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M27 56 C27 56 18 68 18 74 A9 9 0 0 0 36 74 C36 68 27 56 27 56 Z" fill="#C99D3E" />
+        </svg>
+        <div><b>AVNI</b><span>ORGANICS</span></div>
+      </a>
+      <a href="index.html" class="back-link">← Website</a>
+    </header>
+
+    <div class="stage">
+      <div class="hint-pill">DRAG / SWIPE TO ROTATE 360° · PINCH / SCROLL TO ZOOM</div>
+      <model-viewer
+        id="jar-viewer"
+        src="3d/avni_500ml.glb"
+        alt="Avni Organics Pure A2 Bilona Ghee 3D Glass Jar"
+        camera-controls
+        auto-rotate
+        auto-rotate-delay="1800"
+        rotation-per-second="18deg"
+        shadow-intensity="1.1"
+        shadow-softness="0.85"
+        exposure="1.05"
+        environment-image="neutral"
+        camera-orbit="0deg 78deg auto"
+        min-camera-orbit="auto 15deg auto"
+        max-camera-orbit="auto 105deg auto"
+        field-of-view="30deg"
+      ></model-viewer>
+    </div>
+
+    <div class="controls">
+      <div class="group">
+        <span class="lbl">Size:</span>
+        <button data-src="3d/avni_250ml.glb">250 ml</button>
+        <button data-src="3d/avni_500ml.glb" class="active">500 ml</button>
+        <button data-src="3d/avni_1l.glb">1 Litre</button>
+      </div>
+      <div class="group">
+        <span class="lbl">View:</span>
+        <button data-orbit="0deg 78deg auto">Front Logo</button>
+        <button data-orbit="-120deg 78deg auto">Craft Story</button>
+        <button data-orbit="120deg 78deg auto">Nutrition</button>
+        <button data-orbit="0deg 18deg auto">Top Lid</button>
+      </div>
+      <div class="group">
+        <button id="spin-btn" class="active">Auto-Rotate: ON</button>
+      </div>
+    </div>
+
+    <script>
+      const mv = document.getElementById('jar-viewer');
+      const sizeBtns = document.querySelectorAll('[data-src]');
+      sizeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sizeBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          mv.src = btn.dataset.src;
+        });
+      });
+      document.querySelectorAll('[data-orbit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mv.autoRotate = false;
+          spinBtn.textContent = 'Auto-Rotate: OFF';
+          spinBtn.classList.remove('active');
+          mv.cameraOrbit = btn.dataset.orbit;
+        });
+      });
+      const spinBtn = document.getElementById('spin-btn');
+      spinBtn.addEventListener('click', () => {
+        const next = !mv.autoRotate;
+        mv.autoRotate = next;
+        spinBtn.textContent = `Auto-Rotate: ${next ? 'ON' : 'OFF'}`;
+        spinBtn.classList.toggle('active', next);
+      });
+    </script>
+  </body>
+</html>

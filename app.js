@@ -544,5 +544,20 @@
     });
   });
 
+  // Footer newsletter quick signup
+  const footerNewsForm = document.getElementById('footer-news-form');
+  if (footerNewsForm) {
+    footerNewsForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('footer-email');
+      const email = input.value.trim();
+      if (!email) return;
+      state.waitlist.push({ drop: 'Honey & Gur Alerts', contact: email, at: new Date().toISOString() });
+      saveState();
+      input.value = '';
+      showToast('You are on the early access list!');
+    });
+  }
+
   render();
 })();

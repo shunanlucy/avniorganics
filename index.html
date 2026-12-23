@@ -156,19 +156,23 @@
           <div class="size-block">
             <span class="mono-label">PICK YOUR JAR SIZE</span>
             <div class="size-pills" role="radiogroup" aria-label="Ghee jar size">
-              <button type="button" class="size-pill" data-size="250ml" data-price="499" role="radio" aria-checked="false">
+              <button type="button" class="size-pill" data-size="250ml" data-price="499" data-mrp="599" role="radio" aria-checked="false">
                 <span class="size-name">250 ml</span>
-                <span class="size-price">₹499</span>
+                <span class="size-price">₹499 <s class="mrp-cut">₹599</s></span>
               </button>
-              <button type="button" class="size-pill is-active" data-size="500ml" data-price="899" role="radio" aria-checked="true">
-                <span class="size-badge">MOST PICKED</span>
+              <button type="button" class="size-pill is-active" data-size="500ml" data-price="899" data-mrp="1099" role="radio" aria-checked="true">
+                <span class="size-badge">SAVE ₹200</span>
                 <span class="size-name">500 ml</span>
-                <span class="size-price">₹899</span>
+                <span class="size-price">₹899 <s class="mrp-cut">₹1,099</s></span>
               </button>
-              <button type="button" class="size-pill" data-size="1L" data-price="1699" role="radio" aria-checked="false">
+              <button type="button" class="size-pill" data-size="1L" data-price="1699" data-mrp="1999" role="radio" aria-checked="false">
                 <span class="size-name">1 Litre</span>
-                <span class="size-price">₹1,699</span>
+                <span class="size-price">₹1,699 <s class="mrp-cut">₹1,999</s></span>
               </button>
+            </div>
+            <div class="best-price-bar">
+              <span class="bp-chip">BEST PRICE</span>
+              <span>Free delivery over ₹999 · <strong>Extra 5% off</strong> on prepaid orders</span>
             </div>
           </div>
 
@@ -178,28 +182,82 @@
               <span>Add to Bag — ₹899</span>
               <span aria-hidden="true">→</span>
             </button>
-            <a href="#unlock-chain" class="btn-secondary">See Unlock Chain ↓</a>
+            <a href="3d-viewer.html" class="btn-secondary">Rotate 360° 3D ↻</a>
           </div>
           <p class="tiny-note">
-            ✦ Free delivery over ₹999 · 100% grass-fed A2 · Glass jar packaging
+            ✦ 100% grass-fed A2 · Batch lab-checked · Packed in glass jars only
           </p>
         </div>
 
         <!-- Hero Visual Frame -->
         <div class="hero-visual">
           <div class="product-frame frame-ghee">
-            <div class="frame-sticker-top">A2 BILONA · 2026</div>
-            <!-- Bespoke Editorial Vector Art (fallback if photo is unavailable) -->
+            <div class="frame-sticker-top">A2 BILONA · DROP 01</div>
             <div class="product-art" id="ghee-art-wrap">
               <img
-                src="assets/ghee-hero.jpg"
-                alt="Glass jar of pure golden organic A2 bilona ghee with brass spoon"
+                src="assets/avni-ghee-hero.png"
+                alt="Avni Organics 500ml pure A2 bilona ghee glass jar with branded label and brass lid"
                 class="editorial-photo"
               />
             </div>
             <div class="frame-sticker-bottom">
-              <span class="mono-label">DANEDAR TEXTURE</span>
-              <span class="badge-live">NO PRESERVATIVES</span>
+              <span class="mono-label">BRANDED GLASS JAR</span>
+              <a href="3d-viewer.html" class="badge-live badge-link">VIEW 360° ↻</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-PILLAR TRUST STRIP (Anveshan-inspired purity & sourcing signals) -->
+      <section class="trust-strip" aria-label="Why choose Avni Organics">
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">🌿</span>
+          <div>
+            <strong>Native A2 Sourcing</strong>
+            <span>Grass-fed partner farms, never mixed milk</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">🧈</span>
+          <div>
+            <strong>Wooden Bilona Craft</strong>
+            <span>Curd-churned &amp; slow-simmered for danedar texture</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">🔬</span>
+          <div>
+            <strong>20+ Purity Checks</strong>
+            <span>Checked for moisture, aroma &amp; zero adulteration</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">🫙</span>
+          <div>
+            <strong>Glass Jars Only</strong>
+            <span>Sealed brass lug lid, zero plastic leeching</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3D PACKAGING LINEUP SHOWCASE -->
+      <section class="packaging-showcase" id="packaging-3d" aria-labelledby="pack-heading">
+        <div class="pack-card">
+          <div class="pack-media">
+            <img
+              src="assets/avni-packaging-lineup.png"
+              alt="Avni Organics 250ml, 500ml, and 1 Litre branded ghee glass jar lineup"
+              loading="lazy"
+            />
+          </div>
+          <div class="pack-copy">
+            <span class="sticker sticker-green">3D PACKAGING LINEUP</span>
+            <h2 id="pack-heading" class="pack-title">250 ml · 500 ml · 1 Litre</h2>
+            <p class="pack-sub">
+              Proper branded wide-mouth glass jars with antique brass lug lids, cotton-paper wrap labels, full Nutrition Facts &amp; batch tracking. Drag and inspect every angle in 360°.
+            </p>
+            <div class="pack-actions">
+              <a href="3d-viewer.html" class="btn-primary">Open 360° 3D Viewer ↻</a>
             </div>
           </div>
         </div>
@@ -239,8 +297,8 @@
 
             <div class="drop-card-media media-ghee">
               <img
-                src="assets/ghee-hero.jpg"
-                alt="Pure Organic A2 Ghee"
+                src="assets/avni-packaging-lineup.png"
+                alt="Avni Organics 250ml, 500ml, and 1 Litre A2 Ghee jars"
                 class="card-photo"
                 loading="lazy"
               />
@@ -783,11 +841,16 @@
           <div class="footer-col">
             <h3 class="footer-heading">Care &amp; Contact</h3>
             <ul class="footer-list">
-              <li><a href="mailto:hello@avniorganics.in">hello@avniorganics.in</a></li>
+              <li><a href="mailto:hello@avniorganics.in" class="footer-contact-pill">Contact Us · hello@avniorganics.in</a></li>
               <li><span>Free shipping on orders ₹999+</span></li>
               <li><span>Dispatched within 48 hours</span></li>
               <li><span>Mon – Sat · 10 AM – 7 PM IST</span></li>
             </ul>
+            <form class="footer-newsletter" id="footer-news-form">
+              <label for="footer-email" class="sr-only">Email for drop alerts</label>
+              <input id="footer-email" type="email" placeholder="Get Honey & Gur alerts" required />
+              <button type="submit">Join</button>
+            </form>
           </div>
         </div>
 
